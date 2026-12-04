@@ -1,11 +1,10 @@
 {
   "version": 8,
-  "name": "Positron",
-  "metadata": {"maputnik:renderer": "mlgljs"},
-  "sources": {
-    "carto": {
-      "type": "vector",
-      "url": "https://tiles.basemaps.cartocdn.com/vector/carto.streets/v1/tiles.json"
+  "name": "Топографическая подложка",
+  "metadata": {
+    "maputnik:renderer": "mlgljs",
+    "author": "Polikarpovkaa",
+    "about": "Светлая подложка на основе Positron с русскими названиями."
     }
   },
   "sprite": "https://tiles.basemaps.cartocdn.com/gl/positron-gl-style/sprite",
