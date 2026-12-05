@@ -2,7 +2,6 @@
   "version": 8,
   "name": "Топографическая подложка",
   "metadata": {
-    "maputnik:renderer": "mlgljs",
     "author": "Polikarpovkaa",
     "about": "Светлая подложка на основе Positron с русскими названиями."
   },
