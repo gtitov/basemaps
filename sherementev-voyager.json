@@ -1,7 +1,8 @@
 {
   "version": 8,
-  "name": "Voyager",
-  "metadata": {"maputnik:renderer": "mlgljs"},
+  "name": "sherementev-voyager",
+  "metadata": {"author": "Ivan Sherementev", 
+  				"about": "Изменение стиля Voyager для лучшего отображения сети поселений и дорог: выделены дороги, изменены подписи городов, упрощено содержание"},
   "sources": {
     "carto": {
       "type": "vector",
