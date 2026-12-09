@@ -1,7 +1,10 @@
 {
   "version": 8,
-  "name": "Dark Matter Vibrant",
-  "metadata": {"maputnik:renderer": "mbgljs"},
+  "name": "Тёмная подложка с цветные оттенками",
+  "metadata": {
+    "author": "Sobolev_IK",
+    "about": "Подложка на основе Dark matter с добавлением цветных элементов"
+  },
   "sources": {
     "carto": {
       "type": "vector",
