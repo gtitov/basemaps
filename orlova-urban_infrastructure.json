@@ -1,7 +1,10 @@
 {
   "version": 8,
   "name": "Urban Infrastructure",
-  "metadata": {"maputnik:renderer": "mbgljs"},
+  "metadata": {
+    "author": "OrlovaAnna",
+    "about": "Для пользования коммунальными сервисами"
+  },
   "sources": {
     "carto": {
       "type": "vector",
