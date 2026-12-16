@@ -5,8 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Basemaps style viewer</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/maplibre-gl.css">
-  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5/dist/maplibre-gl.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@^6.22.0/dist/maplibre-gl.css" />
   <style>
     html,
     body {
@@ -82,7 +81,9 @@
 
     </div>
   </div>
-  <script>
+  <script type="module">
+    import * as maplibregl from 'https://unpkg.com/maplibre-gl@^6.22.0/dist/maplibre-gl.mjs';
+
     const REPO = 'gtitov/basemaps';
     const maps = {};
     const selects = { a: document.getElementById('select-a'), b: document.getElementById('select-b') };
