@@ -4,7 +4,7 @@
   "metadata": {
     "maputnik:renderer": "mlgljs",
     "author": "kira suvorova",
-    "about": "minimalist light basemap style based on carto positron with soft green landcover and clearer hydrography for thematic mapping"
+    "about": "minimalist light basemap style based on carto positron with soft green landcover, clearer hydrography, and without country borders for thematic mapping"
   },
   "sources": {
     "carto": {
@@ -1504,39 +1504,6 @@
         "fill-outline-color": "#dfdfdf",
         "fill-color": "#ededed",
         "fill-opacity": {"base": 1, "stops": [[13, 0], [16, 1]]}
-      }
-    },
-    {
-      "id": "boundary_country_outline",
-      "type": "line",
-      "source": "carto",
-      "source-layer": "boundary",
-      "minzoom": 6,
-      "maxzoom": 24,
-      "filter": ["all", ["==", "admin_level", 2], ["==", "maritime", 0]],
-      "layout": {"line-cap": "round", "line-join": "round"},
-      "paint": {
-        "line-color": "#f3efed",
-        "line-opacity": 0.5,
-        "line-width": 8,
-        "line-offset": 0
-      }
-    },
-    {
-      "id": "boundary_country_inner",
-      "type": "line",
-      "source": "carto",
-      "source-layer": "boundary",
-      "minzoom": 0,
-      "filter": ["all", ["==", "admin_level", 2], ["==", "maritime", 0]],
-      "layout": {"line-cap": "round", "line-join": "round"},
-      "paint": {
-        "line-color": {
-          "stops": [[4, "#d6c5c7"], [5, "#c9b5b8"], [6, "#c2adb0"]]
-        },
-        "line-opacity": 1,
-        "line-width": {"stops": [[3, 1], [6, 1.5]]},
-        "line-offset": 0
       }
     },
     {
