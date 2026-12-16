@@ -3,7 +3,7 @@
   "name": "Urban Infrastructure",
   "metadata": {
     "author": "OrlovaAnna",
-    "about": "Для пользования коммунальными сервисами"
+    "about": "Для пользования коммунальными службами"
   },
   "sources": {
     "carto": {
@@ -1449,37 +1449,6 @@
         "line-color": "#B0ADA6",
         "line-width": {"stops": [[4, 0.5], [7, 1], [8, 1], [9, 1.2]]},
         "line-dasharray": {"stops": [[6, [1, 2, 3]], [7, [1, 2, 3]]]}
-      }
-    },
-    {
-      "id": "boundary_country_outline",
-      "type": "line",
-      "source": "carto",
-      "source-layer": "boundary",
-      "minzoom": 6,
-      "maxzoom": 24,
-      "filter": ["all", ["==", "admin_level", 2], ["==", "maritime", 0]],
-      "layout": {"line-cap": "round", "line-join": "round"},
-      "paint": {
-        "line-color": "#C9C6BE",
-        "line-opacity": 0.5,
-        "line-width": 8,
-        "line-offset": 0
-      }
-    },
-    {
-      "id": "boundary_country_inner",
-      "type": "line",
-      "source": "carto",
-      "source-layer": "boundary",
-      "minzoom": 0,
-      "filter": ["all", ["==", "admin_level", 2], ["==", "maritime", 0]],
-      "layout": {"line-cap": "round", "line-join": "round"},
-      "paint": {
-        "line-color": "#A8A5A0",
-        "line-opacity": 1,
-        "line-width": {"stops": [[3, 1], [6, 1.5]]},
-        "line-offset": 0
       }
     },
     {
