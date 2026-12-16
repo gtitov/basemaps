@@ -4,7 +4,7 @@
   "metadata": {
     "maputnik:renderer": "mlgljs",
     "author": "kira suvorova",
-    "about": "minimalist light basemap style based on carto positron with soft green landcover, clearer hydrography, and without country borders for thematic mapping"
+    "about": "минималистичный стиль базовой карты, основанный на carto positron, сл светлым зеленым покровом, более четкой гидрографией и отсутствием границ стран для тематического картографирования"
   },
   "sources": {
     "carto": {
