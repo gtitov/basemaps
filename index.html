@@ -1,0 +1,172 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Basemaps style viewer</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@^6.22.0/dist/maplibre-gl.css" />
+  <style>
+    html,
+    body {
+      margin: 0;
+      height: 100%;
+    }
+
+    .views {
+      display: flex;
+      height: 100%;
+    }
+
+    .view {
+      position: relative;
+      flex: 1;
+    }
+
+    .view+.view {
+      border-left: 1px solid #999;
+    }
+
+    .map {
+      width: 100%;
+      height: 100%;
+    }
+
+    select {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      z-index: 1;
+    }
+
+    .info {
+      position: absolute;
+      right: 0;
+      bottom: 24px;
+      z-index: 1;
+      max-width: 40%;
+      padding: 6px 10px;
+      background: rgba(255, 255, 255, 0.5);
+      color: #222;
+      font: 12px/1.4 system-ui, sans-serif;
+      pointer-events: none;
+    }
+
+    .info:empty {
+      display: none;
+    }
+
+    .info .name {
+      font-weight: 600;
+    }
+
+    .info .about {
+      margin-top: 2px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="views">
+    <div class="view">
+      <select id="select-a"></select>
+      <div id="map-a" class="map"></div>
+      <div id="info-a" class="info"></div>
+
+    </div>
+    <div class="view">
+      <select id="select-b"></select>
+      <div id="map-b" class="map"></div>
+      <div id="info-b" class="info"></div>
+
+    </div>
+  </div>
+  <script type="module">
+    import * as maplibregl from 'https://unpkg.com/maplibre-gl@^6.22.0/dist/maplibre-gl.mjs';
+
+    const REPO = 'gtitov/basemaps';
+    const maps = {};
+    const selects = { a: document.getElementById('select-a'), b: document.getElementById('select-b') };
+    const infos = { a: document.getElementById('info-a'), b: document.getElementById('info-b') };
+    let styles = {};
+    let syncing = false;
+
+    for (const id of ['a', 'b']) {
+      const map = new maplibregl.Map({
+        container: 'map-' + id,
+        style: { version: 8, sources: {}, layers: [] },
+        center: [24.75, 58.5],
+        zoom: 5.5,
+        attributionControl: {
+          position: "bottom-right",
+          compact: false
+        }
+      });
+      maps[id] = map;
+      map.on('style.load', () => {
+        const style = map.getStyle() || {};
+        const name = style.name || '';
+        const about = (style.metadata && style.metadata.about) || '';
+        const el = infos[id];
+        el.innerHTML = '';
+        if (!name && !about) return;
+        if (name) {
+          const nameEl = document.createElement('div');
+          nameEl.className = 'name';
+          nameEl.textContent = name;
+          el.appendChild(nameEl);
+        }
+        if (about) {
+          const aboutEl = document.createElement('div');
+          aboutEl.className = 'about';
+          aboutEl.textContent = about;
+          el.appendChild(aboutEl);
+        }
+      });
+      map.on('move', () => {
+        if (syncing) return;
+        const other = id === 'a' ? 'b' : 'a';
+        syncing = true;
+        maps[other].jumpTo({
+          center: map.getCenter(),
+          zoom: map.getZoom(),
+          bearing: map.getBearing(),
+          pitch: map.getPitch(),
+        });
+        syncing = false;
+      });
+    }
+
+    function selectStyle(id, name) {
+      const url = styles[name];
+      if (url) maps[id].setStyle(url);
+    }
+
+    selects.a.onchange = (e) => selectStyle('a', e.target.value);
+    selects.b.onchange = (e) => selectStyle('b', e.target.value);
+
+    async function loadStyles() {
+      for (const sel of Object.values(selects)) sel.innerHTML = '<option>loading…</option>';
+      try {
+        const res = await fetch('https://api.github.com/repos/' + REPO + '/contents/');
+        const files = await res.json();
+        const names = files
+          .filter((f) => f.type === 'file' && f.name.endsWith('.json'))
+          .map((f) => (styles[f.name] = f.download_url, f.name));
+        for (const sel of Object.values(selects)) {
+          sel.innerHTML = names.map((n) => '<option value="' + n + '">' + n.replace(/\.json$/, '') + '</option>').join('');
+        }
+        selects.a.value = names.includes('positron.json') ? 'positron.json' : names[0];
+        selects.b.value = names.includes('dark-matter.json') ? 'dark-matter.json' : names[1] || names[0];
+        selectStyle('a', selects.a.value);
+        selectStyle('b', selects.b.value);
+      } catch (err) {
+        for (const sel of Object.values(selects)) sel.innerHTML = '<option>failed to load styles</option>';
+        console.error(err);
+      }
+    }
+    loadStyles();
+  </script>
+</body>
+
+</html>
